@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+:root {
+  /* 文字與版面 */
+  --ink: #122033;
+  --ink-muted: #64748b;
+  --page: #f5f8fc;
+  --card: #fff;
+  --panel: #f8fbfe;
+  --border: #dce6f0;
+  --grid: #e5ecf3;
+
+  /* 互動狀態 */
+  --chart-hover: #f5f9fd;
+  --chart-hover-border: #a4c8ef;
+  --chart-selected: #edf5ff;
+  --chart-selected-border: #7aaee7;
+  --chart-track: #dce6f1;
+  --focus-ring: #1687e7;
+
+  /* 資料系列 */
+  --series-brand: #1687e7;
+  --series-bench: #18a28d;
+  --series-peach: #e4a075;
+  --series-gold: #c9a227;
+  --series-violet: #8b6fd6;
+  --series-slate: #5b7f95;
+  --series-rose: #d0708f;
+  --series-other: #9aa1a8;
+  --series-rest: #a7b2c0;
+
+  /* 通路分類：多色但避開品牌拆分用的藍／橘／灰，「其他通路分類」用暖灰 */
+  --channel-1: #18a28d;
+  --channel-2: #8b6fd6;
+  --channel-3: #c9a227;
+  --channel-4: #d0708f;
+  --channel-5: #5b7f95;
+  --channel-6: #7cb342;
+  --channel-7: #b05fa8;
+  --channel-8: #cfc8bf;
+
+  /* 熱力圖色階 */
+  --heatmap-high: #15599d;
+  --heatmap-low: #f4f8ff;
+  --heatmap-off: #f1f5f9;
+  --heatmap-ink-on-dark: #fff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-muted);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-background: var(--card);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+  --color-chart-hover: var(--chart-hover);
+  --color-chart-selected: var(--chart-selected);
+  --color-chart-selected-border: var(--chart-selected-border);
+  --color-chart-track: var(--chart-track);
+  --color-focus-ring: var(--focus-ring);
+  --color-series-brand: var(--series-brand);
+  --color-series-bench: var(--series-bench);
+  --color-heatmap-off: var(--heatmap-off);
+}
+
+.pie-hover-dim .recharts-sector {
+  transition: opacity 150ms ease-out;
+}
+
+.pie-hover-dim:has(.recharts-sector:hover) .recharts-sector:not(:hover) {
+  opacity: 0.4;
+}
