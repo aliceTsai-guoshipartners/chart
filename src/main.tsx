@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { routeTree } from '@/routeTree.gen';
 import '@/index.css';
 
-const router = createRouter({ routeTree, defaultPreload: 'intent' });
+const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL, defaultPreload: 'intent' });
 
 declare module '@tanstack/react-router' {
   interface Register {
