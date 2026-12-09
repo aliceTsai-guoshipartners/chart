@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
+import { Route as D3RouteImport } from './routes/d3';
 import { Route as EchartsRouteImport } from './routes/echarts';
+import { Route as EchartsVizRouteImport } from './routes/echarts-viz';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const D3Route = D3RouteImport.update({
+  id: '/d3',
+  path: '/d3',
   getParentRoute: () => rootRouteImport,
 } as any);
 const EchartsRoute = EchartsRouteImport.update({
@@ -22,31 +29,44 @@ const EchartsRoute = EchartsRouteImport.update({
   path: '/echarts',
   getParentRoute: () => rootRouteImport,
 } as any);
+const EchartsVizRoute = EchartsVizRouteImport.update({
+  id: '/echarts-viz',
+  path: '/echarts-viz',
+  getParentRoute: () => rootRouteImport,
+} as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
+  '/d3': typeof D3Route;
   '/echarts': typeof EchartsRoute;
+  '/echarts-viz': typeof EchartsVizRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
+  '/d3': typeof D3Route;
   '/echarts': typeof EchartsRoute;
+  '/echarts-viz': typeof EchartsVizRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
+  '/d3': typeof D3Route;
   '/echarts': typeof EchartsRoute;
+  '/echarts-viz': typeof EchartsVizRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/echarts';
+  fullPaths: '/' | '/d3' | '/echarts' | '/echarts-viz';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/echarts';
-  id: '__root__' | '/' | '/echarts';
+  to: '/' | '/d3' | '/echarts' | '/echarts-viz';
+  id: '__root__' | '/' | '/d3' | '/echarts' | '/echarts-viz';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  D3Route: typeof D3Route;
   EchartsRoute: typeof EchartsRoute;
+  EchartsVizRoute: typeof EchartsVizRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +78,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/d3': {
+      id: '/d3';
+      path: '/d3';
+      fullPath: '/d3';
+      preLoaderRoute: typeof D3RouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/echarts': {
       id: '/echarts';
       path: '/echarts';
@@ -65,12 +92,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EchartsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/echarts-viz': {
+      id: '/echarts-viz';
+      path: '/echarts-viz';
+      fullPath: '/echarts-viz';
+      preLoaderRoute: typeof EchartsVizRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  D3Route: D3Route,
   EchartsRoute: EchartsRoute,
+  EchartsVizRoute: EchartsVizRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

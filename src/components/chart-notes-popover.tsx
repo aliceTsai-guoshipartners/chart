@@ -149,8 +149,8 @@ export function ChartNotesPopover() {
                     </tr>
                     <tr className="border-t border-grid">
                       <th scope="row" className="py-2 pr-3 font-medium text-ink">首次開頁的 JavaScript</th>
-                      <td className="px-3 py-2">約 1.01 MB，gzip 後約 308 kB。</td>
-                      <td className="py-2 pl-3">約 1.15 MB，gzip 後約 385 kB，比 Recharts 頁面多約 77 kB。</td>
+                      <td className="px-3 py-2">約 1.02 MB，gzip 後約 307 kB。</td>
+                      <td className="py-2 pl-3">約 1.15 MB，gzip 後約 384 kB，比 Recharts 頁面多約 77 kB。</td>
                     </tr>
                     <tr className="border-t border-grid">
                       <th scope="row" className="py-2 pr-3 font-medium text-ink">大量圖形的渲染</th>

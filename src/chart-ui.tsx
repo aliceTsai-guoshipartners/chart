@@ -25,6 +25,8 @@ import { cn } from '@/lib/utils';
 const PAGES = [
   { to: '/', label: 'Recharts' },
   { to: '/echarts', label: 'ECharts' },
+  { to: '/d3', label: 'D3 客製' },
+  { to: '/echarts-viz', label: 'ECharts 視覺' },
 ] as const;
 
 export function PageHeader({ title, onReplay }: { title: string; onReplay: () => void }) {
