@@ -1010,6 +1010,9 @@ function FlavorHeatmapCard() {
             max: HEATMAP_MAX,
             range: [...range],
             calculable: true,
+            // Off: hovering a cell would fade the end labels and add a value marker on the bar, and hovering
+            // the bar would outline every cell near that value, out of step with the click-to-select outline.
+            hoverLink: false,
             precision: 1,
             orient: 'horizontal',
             left: 76,

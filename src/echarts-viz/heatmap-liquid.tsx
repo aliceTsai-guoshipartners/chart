@@ -57,7 +57,15 @@ export function HeatmapLiquidCard() {
 
       return {
         type: 'group',
+        // The crosshair bands mark the hovered cell; the default emphasis would wash its colors out.
+        emphasisDisabled: true,
         children: [
+          {
+            // Hit area spanning the gaps, so the tooltip and click target match the crosshair's cell.
+            type: 'rect',
+            shape: { x: cx - cw / 2, y: cy - ch / 2, width: cw, height: ch },
+            style: { fill: 'rgba(0,0,0,0)' },
+          },
           {
             type: 'rect',
             shape: { x, y, width: w, height: h, r: 10 },
@@ -156,6 +164,7 @@ export function HeatmapLiquidCard() {
         min: 0,
         max: HEATMAP_MAX,
         calculable: true,
+        hoverLink: false,
         precision: 1,
         orient: 'horizontal',
         left: GRID.left,
@@ -196,10 +205,16 @@ export function HeatmapLiquidCard() {
   const onInit = (chart: ECharts) => {
     chart.on('click', { seriesId: 'cells' }, (params) => setters.current.setSelected(HEATMAP_DATA[params.dataIndex]!));
 
-    // Crosshair: ZRender reports the raw pointer, convertFromPixel maps it to a cell, and two
-    // graphic bands light up its row and column under the cells.
+    // Hover: ZRender reports the raw pointer and convertFromPixel maps it to a cell. A thin ring
+    // marks that cell and two chips light its row and column labels, so the grid itself stays calm.
     const zr = chart.getZr();
-    const hideBands = () => chart.setOption({ graphic: { elements: [{ id: 'row-band', type: 'rect', invisible: true }, { id: 'column-band', type: 'rect', invisible: true }] } });
+    const HOVER_IDS = ['hover-ring', 'row-chip', 'column-chip'];
+    let current = '';
+    const hideBands = () => {
+      if (!current) return;
+      current = '';
+      chart.setOption({ graphic: { elements: HOVER_IDS.map((id) => ({ id, type: 'rect', invisible: true })) } });
+    };
     zr.on('mousemove', (event) => {
       const point = [event.offsetX, event.offsetY];
       if (!chart.containPixel({ seriesId: 'cells' }, point)) {
@@ -207,16 +222,21 @@ export function HeatmapLiquidCard() {
         return;
       }
       const [column, row] = (chart.convertFromPixel({ seriesId: 'cells' }, point) as number[]).map(Math.round) as [number, number];
-      const [left, top] = chart.convertToPixel({ seriesId: 'cells' }, [column, row]) as [number, number];
-      const [nextLeft] = chart.convertToPixel({ seriesId: 'cells' }, [column + 1, row]) as [number, number];
-      const size = nextLeft - left;
-      const width = chart.getWidth();
-      const height = chart.getHeight();
+      const key = `${column}:${row}`;
+      if (key === current) return;
+      current = key;
+      const [cx, cy] = chart.convertToPixel({ seriesId: 'cells' }, [column, row]) as [number, number];
+      const [nx, ny] = chart.convertToPixel({ seriesId: 'cells' }, [column + 1, row + 1]) as [number, number];
+      const w = nx - cx - INSET * 2;
+      const h = ny - cy - INSET * 2;
+      const base = { type: 'rect' as const, silent: true, invisible: false, transition: [] };
+      const chip = { ...base, z: 0, style: { fill: resolveColor('var(--chart-hover)') } };
       chart.setOption({
         graphic: {
           elements: [
-            { id: 'row-band', type: 'rect', z: 0, silent: true, invisible: false, shape: { x: 4, y: top - size / 2, width: width - 8, height: size, r: 12 }, style: { fill: resolveColor('var(--chart-hover)') } },
-            { id: 'column-band', type: 'rect', z: 0, silent: true, invisible: false, shape: { x: left - size / 2, y: GRID.top - 28, width: size, height: height - GRID.top + 28, r: 12 }, style: { fill: resolveColor('var(--chart-hover)') } },
+            { ...base, id: 'hover-ring', z: 10, shape: { x: cx - w / 2 - 3, y: cy - h / 2 - 3, width: w + 6, height: h + 6, r: 13 }, style: { fill: 'none', stroke: resolveColor('var(--ink-muted)'), lineWidth: 1.5 } },
+            { ...chip, id: 'row-chip', shape: { x: 4, y: cy - h / 2 - 5, width: chart.getWidth() - GRID.right - 4, height: h + 10, r: 13 } },
+            { ...chip, id: 'column-chip', shape: { x: cx - w / 2, y: GRID.top - 28, width: w, height: 26, r: 13 } },
           ],
         },
       });

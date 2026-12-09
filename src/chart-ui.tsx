@@ -296,7 +296,7 @@ export function HeatmapSidePanel({
                   {subject}排<span className="font-semibold">第 {rank}</span>
                   {rank > 1 && (
                     <>
-                      ，第一是<span className="font-semibold">{leaderLabel}</span>
+                      ，{leaderLabel}是<span className="font-semibold">第 1</span>
                     </>
                   )}
                 </p>
